@@ -12,7 +12,15 @@ const APP_SHELL = [
     "./index.html",
     "./index.css",
     "./index.js",
-    "./manifest.webmanifest"
+    "./manifest.webmanifest",
+    
+    // Icons
+    "./assets/icons/icon-192.png",
+    "./assets/icons/icon-512.png",
+    // "./assets/icons/icon-1024.png",
+    // "./assets/icons/icon-96.png",
+    "./assets/icons/favicon-32.png",
+    "./assets/icons/favicon-48.png",
 ];
 
 
