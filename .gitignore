@@ -1,0 +1,21 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# IDE / editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Build output
+build/
+out/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Generated files
+*.log

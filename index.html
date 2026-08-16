@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Simple, private, local-first tools."
+    >
+
+    <meta
+        name="theme-color"
+        content="#0a0a0a"
+    >
+
+    <title>Basic Tools</title>
+
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./index.css">
+</head>
+
+<body>
+
+    <main class="app" id="app">
+
+        <section id="home-view">
+
+            <header class="app-header">
+                <h1 class="app-title">
+                    toolbox
+                </h1>
+
+                <p class="app-subtitle">
+                    Simple tools. Local by default.
+                </p>
+            </header>
+
+            <section
+                class="tools"
+                aria-label="Available tools"
+            >
+
+                <button
+                    class="tool-card"
+                    type="button"
+                    id="pdf-unlocker"
+                >
+                    <span class="tool-card__category">
+                        PDF
+                    </span>
+
+                    <span class="tool-card__title">
+                        Unlocker
+                    </span>
+
+                    <span class="tool-card__description">
+                        Remove password protection from a PDF
+                        directly on your device.
+                    </span>
+
+                    <span
+                        class="tool-card__arrow"
+                        aria-hidden="true"
+                    >
+                        →
+                    </span>
+                </button>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+
+        <span>
+            Created by Rutwij
+        </span>
+
+        <span class="app-footer__separator">
+            ·
+        </span>
+
+        <span>
+            v2026.08.1-beta
+        </span>
+
+        <span class="app-footer__separator">
+            ·
+        </span>
+
+        <a
+            href="./legal/privacy.html"
+            id="privacy-link"
+        >
+            Privacy
+        </a>
+
+        <span class="app-footer__separator">
+            ·
+        </span>
+
+        <a
+            href="./legal/third-party-notices.html"
+            id="third-party-link"
+        >
+            Third-Party Notices
+        </a>
+
+    </footer>
+
+    <script
+        type="module"
+        src="./index.js"
+    ></script>
+
+</body>
+
+</html>

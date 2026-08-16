@@ -1,0 +1,134 @@
+.pdf-unlocker {
+    width: min(100%, 640px);
+    margin: 0 auto;
+}
+
+
+/* Header */
+
+.pdf-unlocker__header {
+    position: relative;
+
+    margin-bottom: 40px;
+    padding-left: 48px;
+}
+
+.pdf-unlocker__back {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 36px;
+    height: 36px;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: transparent;
+    color: #888888;
+
+    font: inherit;
+    font-size: 1.25rem;
+
+    cursor: pointer;
+
+    transition:
+        background-color 160ms ease,
+        color 160ms ease;
+}
+
+.pdf-unlocker__back:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #f5f5f5;
+}
+
+.pdf-unlocker__back:focus-visible {
+    outline: 2px solid #f5f5f5;
+    outline-offset: 2px;
+}
+
+
+/* Heading */
+
+.pdf-unlocker__category {
+    color: #888888;
+
+    font-size: 0.72rem;
+    font-weight: 600;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.pdf-unlocker__title {
+    margin: 6px 0 8px;
+
+    font-size: clamp(2rem, 5vw, 2.5rem);
+    font-weight: 600;
+
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.pdf-unlocker__description {
+    max-width: 500px;
+
+    margin: 0;
+
+    color: #999999;
+
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+
+/* Form */
+
+.pdf-unlocker__form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.pdf-unlocker__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pdf-unlocker__field label {
+    color: #999999;
+
+    font-size: 0.78rem;
+    font-weight: 500;
+
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+
+/* Action */
+
+.pdf-unlocker__action {
+    margin-top: 8px;
+}
+
+.pdf-unlocker__status {
+    min-height: 24px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 639px) {
+
+    .pdf-unlocker__header {
+        margin-bottom: 32px;
+        padding-left: 44px;
+    }
+
+    .pdf-unlocker__form {
+        gap: 20px;
+    }
+
+}

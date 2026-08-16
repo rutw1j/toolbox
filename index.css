@@ -1,0 +1,543 @@
+:root {
+    --color-background: #0a0a0a;
+    --color-surface: #151515;
+
+    --color-text: #f5f5f5;
+    --color-secondary: #a0a0a0;
+    --color-tertiary: #999999;
+
+    --color-border: rgba(255, 255, 255, 0.10);
+
+    --radius-card: 18px;
+
+    --content-width: 960px;
+
+    --transition-fast: 160ms ease;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+
+html {
+    min-height: 100%;
+}
+
+
+body {
+    min-height: 100vh;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--color-background);
+    color: var(--color-text);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+
+/* ------------------------------
+   Application
+   ------------------------------ */
+
+.app {
+    flex: 1;
+    width: min(
+        var(--content-width),
+        calc(100% - 40px)
+    );
+    margin: 0 auto;
+    padding: clamp(32px, 5vh, 80px) 0 24px;
+}
+
+
+/* ------------------------------
+   Header
+   ------------------------------ */
+
+.app-header {
+    margin-bottom: 48px;
+}
+
+
+.app-title {
+    margin: 0;
+
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+}
+
+
+.app-subtitle {
+    margin: 12px 0 0;
+
+    max-width: 480px;
+
+    color: var(--color-secondary);
+
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.app-brand {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.app-brand:hover {
+    text-decoration: underline;
+}
+
+
+/* ------------------------------
+   Tools
+   ------------------------------ */
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+
+/* ------------------------------
+   Tool Card
+   ------------------------------ */
+
+.tool-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+    min-height: 190px;
+
+    padding: 24px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition-fast),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+
+.tool-card:hover {
+    transform: translateY(-2px);
+
+    border-color: rgba(255, 255, 255, 0.18);
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+
+.tool-card:active {
+    transform: translateY(0);
+}
+
+
+.tool-card:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+}
+
+
+/* ------------------------------
+   Card Typography
+   ------------------------------ */
+
+.tool-card__category {
+    margin-bottom: 8px;
+
+    color: var(--color-tertiary);
+
+    font-size: 0.72rem;
+    font-weight: 600;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+
+.tool-card__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+
+    letter-spacing: -0.025em;
+}
+
+
+.tool-card__description {
+    max-width: 420px;
+
+    margin-top: 8px;
+
+    color: var(--color-secondary);
+
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+
+/* ------------------------------
+   Arrow
+   ------------------------------ */
+
+.tool-card__arrow {
+    position: absolute;
+
+    right: 24px;
+    bottom: 22px;
+
+    color: var(--color-secondary);
+
+    font-size: 1.2rem;
+
+    transition:
+        transform var(--transition-fast),
+        color var(--transition-fast);
+}
+
+
+.tool-card:hover .tool-card__arrow {
+    transform: translateX(4px);
+
+    color: var(--color-text);
+}
+
+
+/* ------------------------------
+   Responsive
+   ------------------------------ */
+
+@media (min-width: 640px) {
+
+    .tool-card {
+        width: calc(50% - 8px);
+    }
+
+}
+
+
+@media (max-width: 639px) {
+
+    .app {
+        width: calc(100% - 32px);
+
+        padding-top: 48px;
+    }
+
+    .app-header {
+        margin-bottom: 36px;
+    }
+
+    .tool-card {
+        min-height: 175px;
+
+        padding: 20px;
+    }
+
+}
+
+/* Footer */
+
+.app-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    width: min(
+        var(--content-width),
+        calc(100% - 40px)
+    );
+
+    margin: 0 auto;
+
+    padding:
+        0
+        0
+        24px;
+
+    color: var(--color-tertiary);
+
+    font-size: 0.78rem;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+
+.app-footer a {
+    color: var(--color-tertiary);
+
+    text-decoration: none;
+
+    transition:
+        color var(--transition-fast);
+}
+
+
+.app-footer a:hover {
+    color: var(--color-text);
+}
+
+
+.app-footer a:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+
+    border-radius: 2px;
+}
+
+
+.app-footer__separator {
+    user-select: none;
+}
+
+
+@media (max-width: 639px) {
+
+    .app-footer {
+        width: calc(100% - 32px);
+
+        padding-bottom: 20px;
+    }
+
+}
+
+/* ------------------------------
+   Legal Pages
+   ------------------------------ */
+
+.legal-page {
+    width: 100%;
+}
+
+.legal-page__header {
+    position: relative;
+
+    margin-bottom: 40px;
+    padding-left: 48px;
+}
+
+.legal-page__back {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 36px;
+    height: 36px;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: transparent;
+    color: #888888;
+
+    font: inherit;
+    font-size: 1.25rem;
+
+    cursor: pointer;
+
+    transition:
+        background-color 160ms ease,
+        color 160ms ease;
+}
+
+.legal-page__back:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #f5f5f5;
+}
+
+.legal-page__back:focus-visible {
+    outline: 2px solid #f5f5f5;
+    outline-offset: 2px;
+}
+
+.legal-page__title {
+    margin: 6px 0 8px;
+
+    font-size: clamp(2rem, 5vw, 2.5rem);
+    font-weight: 600;
+
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.legal-page__description {
+    max-width: 500px;
+
+    margin: 0;
+
+    color: #999999;
+
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+
+.legal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+/* ------------------------------
+   Legal Card
+   ------------------------------ */
+
+.license-card {
+    padding: 22px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+
+    background: var(--color-surface);
+}
+
+
+.license-card__header {
+    margin-bottom: 14px;
+}
+
+
+.license-card__title {
+    margin: 0;
+
+    color: var(--color-text);
+
+    font-size: 1.15rem;
+    font-weight: 600;
+
+    letter-spacing: -0.02em;
+}
+
+
+.license-card__version {
+    margin: 4px 0 0;
+
+    color: var(--color-tertiary);
+
+    font-size: 0.72rem;
+}
+
+
+/* ------------------------------
+   Legal Text
+   ------------------------------ */
+
+.license-card p {
+    max-width: 700px;
+
+    margin: 10px 0;
+
+    color: var(--color-secondary);
+
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+
+.license-card p:last-child {
+    margin-bottom: 0;
+}
+
+
+.license-card .license-card__title:not(:first-child) {
+    margin-top: 24px;
+}
+
+
+/* ------------------------------
+   Legal Links
+   ------------------------------ */
+
+.license-card__links {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px 16px;
+
+    margin-top: 16px;
+}
+
+
+.license-card__links a {
+    color: var(--color-text);
+
+    font-size: 0.78rem;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+.license-card__links a:hover {
+    opacity: 0.75;
+}
+
+
+/* ------------------------------
+   Legal Note
+   ------------------------------ */
+
+.legal-note {
+    margin: 0;
+
+    max-width: 700px;
+
+    color: var(--color-tertiary);
+
+    font-size: 0.72rem;
+    line-height: 1.6;
+}
+
+
+/* ------------------------------
+   Responsive
+   ------------------------------ */
+
+@media (max-width: 639px) {
+
+    .license-card {
+        padding: 18px;
+    }
+
+    .license-card__links {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+}
